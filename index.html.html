@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RE/MAX - Seja um corretor empreendedor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+   body {
+  scroll-behavior: smooth;
+  background-color: #ffffff; /* <- branco puro */
+}
+
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #f8f8f8;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    #logo img {
+      height: 40px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #0078d7;
+      font-weight: bold;
+    }
+
+    nav button {
+      margin-left: 20px;
+      background-color: #25D366;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 50px 30px;
+      flex-wrap: wrap;
+      background-image: url('./banner.jpg/imgbanner.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      color: white;
+    }
+
+    #banner::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 0;
+    }
+
+    #texto-banner, #formulario-banner {
+      position: relative;
+      z-index: 1;
+    }
+
+    #texto-banner {
+      width: 100%;
+      max-width: 48%;
+      margin-bottom: 30px;
+    }
+
+    #texto-banner h1 {
+      font-size: 28px;
+      color: #ffffff;
+      margin-bottom: 15px;
+    }
+
+    #texto-banner p {
+      font-size: 16px;
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    .form-wrapper {
+      background-color: #c62828;
+      padding: 40px 20px;
+      width: 100%;
+      max-width: 48%;
+      border-radius: 10px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, select, textarea {
+      padding: 12px;
+      border-radius: 5px;
+      border: none;
+      background: white;
+      color: #003580;
+      font-size: 16px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .creci-card {
+      background-color: #003580;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .creci-card label {
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .creci-options {
+      display: flex;
+      gap: 20px;
+      padding-left: 10px;
+    }
+
+    .recaptcha-wrapper {
+      background-color: #003580;
+      padding: 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    @media (max-width: 768px) {
+      #banner {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #texto-banner, .form-wrapper {
+        max-width: 100%;
+      }
+    }
+
+/*===CARDSPR===*/
+.card-premium {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 30px 20px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-premium:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  background-color: white;
+}
+
+.card-premium img {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+.card-premium h3 {
+  color: #003366;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-premium p {
+  color: #333;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.card-premium .texto-extra {
+  opacity: 0;
+  max-height: 0;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  font-size: 14px;
+  margin-top: 15px;
+  color: #003366;
+}
+
+.card-premium:hover .texto-extra {
+  opacity: 1;
+  max-height: 200px;
+}
+/*CARDSICONES*/
+.diferencial-card {
+  background-color: white;
+  color: #b10f2e;
+  width: 280px;
+  padding: 40px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+.diferencial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+.diferencial-card h3 {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <header id="menu" style="
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: white;
+  flex-wrap: nowrap;
+">
+
+  <div id="logo" style="flex-shrink: 0;">
+    <img src="./logo.png/imglogo.png" alt="Logo RE/MAX" style="height: 50px;">
+  </div>
+
+  <nav style="display: flex; gap: 15px; align-items: center;">
+    <a href="#formulario-banner" style="text-decoration: none; color: #333; font-weight: bold;">Cadastro</a>
+    <a href="https://wa.me/SEUNUMEROAQUI" target="_blank">
+      <button style="padding: 8px 16px; background-color: #25D366; color: white; border: none; border-radius: 4px; cursor: pointer;">
+        WhatsApp
+      </button>
+    </a>
+  </nav>
+
+</header>
+
+
+  <section id="banner">
+    <div id="texto-banner">
+      <h1>Impulsione sua carreira profissional. Seja um corretor empreendedor RE/MAX!</h1>
+      <p>
+        Conheça o modelo de negócios que transformou a vida de milhares de profissionais de diversas áreas.
+        A RE/MAX te ajudará a conquistar seus objetivos através de metodologias consolidadas há quase 50 anos ao redor do mundo.
+        <br><br>
+        Em Fortaleza/CE, Eusébio/CE, Caucaia/CE e Maracanaú/CE.
+      </p>
+    </div>
+
+    <div class="form-wrapper" id="formulario-banner">
+      <form id="form-cadastro">
+        <input type="text" name="nome" placeholder="Seu nome" required />
+        <input type="email" name="email" placeholder="Seu e-mail" required />
+        <input type="tel" name="telefone" placeholder="Seu telefone" required />
+
+        <select name="cidade" required>
+          <option value="">Cidade de Interesse</option>
+          <option>Fortaleza</option>
+          <option>Caucaia</option>
+          <option>Maracanaú</option>
+          <option>Juazeiro do Norte</option>
+          <option>Sobral</option>
+          <option>Eusébio</option>
+          <option>Crato</option>
+          <option>Quixadá</option>
+          <option>Outras</option>
+        </select>
+
+        <input type="text" name="bairro" placeholder="Bairro(s) de interesse de atuação" required />
+
+        <div class="creci-card">
+          <label><span>📇</span> Você já possui CRECI?</label>
+          <div class="creci-options">
+            <label><input type="radio" name="creci" value="sim" required /> SIM</label>
+            <label><input type="radio" name="creci" value="nao" required /> NÃO</label>
+          </div>
+        </div>
+
+        <textarea name="mensagem" placeholder="Deixe sua mensagem (opcional)"></textarea>
+
+        <div class="recaptcha-wrapper">
+          <div class="g-recaptcha" data-sitekey="SUA_SITE_KEY_AQUI"></div>
+        </div>
+
+        <button type="submit">QUERO SABER MAIS</button>
+      </form>
+    </div>
+  </section>
+  
+<!-- SEÇÃO OPORTUNIDADE COM ANIMAÇÃO -->
+<section class="fade-section" style="background-color: white; padding: 60px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+  <!-- Texto -->
+  <div style="max-width: 50%;">
+    <h2 style="color: #c62828; font-size: 26px; margin-bottom: 20px;">
+      Esta é sua oportunidade definitiva de empreender com quem domina o mercado imobiliário.
+    </h2>
+    <p style="color: #333; font-size: 16px; margin-bottom: 30px;">
+      Entre para a RE/MAX e viva a experiência de trabalhar com um modelo de negócio testado e aprovado em mais de 110 países.
+    </p>
+    <a href="#formulario-banner" style="background-color: white; color: #003580; padding: 12px 20px; border: 2px solid #003580; border-radius: 6px; text-decoration: none; font-weight: bold;">
+      Quero saber mais
+    </a>
+  </div>
+
+  <!-- Imagem -->
+  <div style="max-width: 40%; text-align: center;">
+    <img src="./campanha.img/imgcampanha00.png" alt="Logo ou imagem oportunidade" style="max-width: 100%; height: auto;" />
+  </div>
+</section>
+
+<!-- Seção do Mapa + Texto com efeito de surgimento -->
+<section class="fade-section" style="background: linear-gradient(to right, #b10f2e, #003da5); color: white; padding: 80px 20px;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+    
+    <div style="flex: 1 1 400px; min-width: 300px;">
+      <h2 style="font-size: 36px; font-weight: bold; margin-bottom: 10px;">FAÇA PARTE DA REDE COM</h2>
+      <h1 style="font-size: 72px; font-weight: bold; margin: 0;">603</h1>
+      <h2 style="font-size: 36px; font-weight: bold; margin-top: 0;">IMOBILIÁRIAS.</h2>
+      <p style="font-size: 20px;">PRESENTE EM TODOS OS ESTADOS DO BRASIL.</p>
+    </div>
+
+    <div style="flex: 1 1 400px; min-width: 300px; text-align: center;">
+      <img src="imgmapa.png" alt="Mapa do Brasil com imobiliárias" style="width: 100%; max-width: 500px;" />
+    </div>
+
+  </div>
+</section>
+<!-- Seção do Vídeo com fundo igual ao das outras + efeito fade -->
+<section class="fade-section" style="background: linear-gradient(to right, #b10f2e, #003da5); padding: 60px 20px; text-align: center;">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <iframe width="100%" height="500" src="https://www.youtube.com/embed/f529nrG-sFo" 
+      title="YouTube video player" frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+      allowfullscreen style="border-radius: 12px;"></iframe>
+  </div>
+</section>
+
+
+
+<!-- Dois Cards lado a lado -->
+<section style="background: linear-gradient(to right, #b10f2e, #003da5); padding: 60px 20px;" data-aos="fade-up">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+
+    <section style="background: linear-gradient(to right, #b10f2e, #003da5); padding: 80px 20px;" data-aos="fade-up">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+
+    <!-- Card 1 -->
+    <div data-aos="fade-right" style="
+      background-color: #07468f;
+      color: #f2f5f8;
+      border-radius: 16px;
+      padding: 40px 30px;
+      flex: 1 1 400px;
+      max-width: 500px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    " onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 25px 50px rgba(0,0,0,0.2)'" 
+       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.15)'">
+      <h2 style="font-size: 26px; font-weight: bold; margin-bottom: 20px;">JÁ SOU CORRETOR DE IMÓVEIS!</h2>
+      <p style="font-size: 16px; line-height: 1.6;">
+        Você que é corretor de imóveis já sabe: é preciso entender as dinâmicas do mercado, adquirir novas habilidades e correr atrás para garantir o seu comissionamento.
+        Seria bom contar com uma rede de apoio para alavancar seu desempenho e, principalmente, ter uma comissão melhor, não é?
+        <br><br>
+        Com a RE/MAX isso é uma realidade. Ao ser um agente corretor RE/MAX, você tem ao seu alcance ferramentas para impulsionar seu trabalho e garantir uma comissão superior a todas as imobiliárias — até 70%.
+      </p>
+      <a href="https://wa.me/5585999990000?text=Olá,%20quero%20saber%20mais%20sobre%20as%20vantagens%20de%20ser%20um%20corretor%20RE/MAX"
+         target="_blank"
+         style="display: inline-block; margin-top: 25px; background-color: #018f1f; color: white; padding: 15px 25px; border-radius: 8px; font-weight: bold; text-decoration: none;">
+        QUERO SER UM CORRETOR RE/MAX
+      </a>
+    </div>
+
+    <!-- Card 2 -->
+    <div data-aos="fade-left" style="
+      background-color: #07468f;
+      color: #f2f5f8;
+      border-radius: 16px;
+      padding: 40px 30px;
+      flex: 1 1 400px;
+      max-width: 500px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    " onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 25px 50px rgba(0,0,0,0.2)'" 
+       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.15)'">
+      <h2 style="font-size: 26px; font-weight: bold; margin-bottom: 20px;">QUERO SER UM CORRETOR DE IMÓVEIS!</h2>
+      <p style="font-size: 16px; line-height: 1.6;">
+        Quer entrar pro mundo da corretagem de imóveis e não entende muito desse mercado?
+        Então você chegou no lugar certo: ao se recrutar como agente corretor da RE/MAX, além de aprender a desenvolver sua carreira,
+        você fará parte da maior rede imobiliária do mundo e terá acesso a benefícios que nenhuma outra pode oferecer.
+      </p>
+      <a href="https://wa.me/5585999990000?text=Olá,%20quero%20descobrir%20como%20a%20RE/MAX%20pode%20mudar%20minha%20carreira%20profissional"
+         target="_blank"
+         style="display: inline-block; margin-top: 25px; background-color: #018f1f; color: white; padding: 15px 25px; border-radius: 8px; font-weight: bold; text-decoration: none;">
+        FALAR COM A RE/MAX PELO WHATSAPP
+      </a>
+    </div>
+
+  </div>
+</section>
+<section style="background: linear-gradient(to right, #b10f2e, #003da5); padding: 80px 20px;" data-aos="fade-up">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="color: white; font-size: 28px; text-align: center; margin-bottom: 50px;">
+      Por que a RE/MAX é referência no mercado imobiliário?
+    </h2>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+      <!-- Card 1 -->
+     <div class="card-premium" data-aos="zoom-in">
+  <img src="./excelencia.png/excelencia01.png" alt="Ícone 2021" />
+  <h3>Excelência em Franchising</h3>
+  <p>
+Categoria "sênior" </p>
+  <div class="texto-extra">
+Única franqueadora imobíliaria à recebere o sabe do celo de Excelência Franchising na categoria Sênior. Reconhecimenteo obtido em nove edições.   </div>
+</div>
+
+
+      <!-- Card 2 -->
+    <div class="card-premium" data-aos="zoom-in">
+  <img src="./melhoresfranquias.png/melhores-franquias01.png" alt="Ícone 2021" />
+  <h3>Melhor Franquia do Brasil</h3>
+  <p>
+Dentre mais de 3.500 franquias no Brasil, a RE/MAX foi eleita a melhor.  </p>
+  <div class="texto-extra">
+A RE/MAX é a melhor franquia em 2021.  </div>
+</div>
+      <!-- Card 3 -->
+
+    <div class="card-premium" data-aos="zoom-in">
+  <img src="./melhoresfranquias.png/melhores-franquias00.png" alt="Ícone 2021" />
+  <h3>Melhor Franquia do Brasil</h3>
+  <p>única imobiliaria 5 estrelas do Brasil  </p>
+  <div class="texto-extra">
+Premiada como a única franqueadora imobíliaria que obteve a avaliação máxima de 5 estrelas, eleita por qualidade, desempenho e a satisfação do franqueado.  </div>
+</div>
+
+
+
+      <!-- Card 4 -->
+     <div class="card-premium" data-aos="zoom-in">
+  <img src="./excelencia.png/excelencia00.png" alt="Ícone 2021" />
+  <h3>Excelência em Franchising</h3>
+  <p>
+Categoria "sênior"  </p>
+  <div class="texto-extra">
+Única franqueadora imobíliaria à recebere o sabe do celo de Excelência Franchising na categoria Sênior. Reconhecimenteo obtido em nove edições.   </div>
+  </div>
+</div>
+</section>
+<!-- SEÇÃO DE DIFERENCIAIS -->
+<section style="background: #b10f2e; padding: 60px 20px; text-align: center;">
+  <h2 style="color: white; font-size: 28px; margin-bottom: 40px;">
+    Diferenciais que irão acelerar seus resultados
+  </h2>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+
+    <!-- Card 1 -->
+    <div class="diferencial-card">
+      <i class="fas fa-money-bill-wave" style="font-size: 48px; color: black; margin-bottom: 15px;"></i>
+      <h3>COMISSÕES ACIMA DO MERCADO</h3>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="diferencial-card">
+      <i class="fas fa-bullhorn" style="font-size: 48px; color: black; margin-bottom: 15px;"></i>
+      <h3>O PODER DA MARCA</h3>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="diferencial-card">
+      <i class="fas fa-globe-americas" style="font-size: 48px; color: black; margin-bottom: 15px;"></i>
+      <h3>LÍDER MUNDIAL NO RAMO IMOBILIÁRIO</h3>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="diferencial-card">
+      <i class="fas fa-graduation-cap" style="font-size: 48px; color: black; margin-bottom: 15px;"></i>
+      <h3>UNIVERSIDADE RE/MAX</h3>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="diferencial-card">
+      <i class="fas fa-award" style="font-size: 48px; color: black; margin-bottom: 15px;"></i>
+      <h3>PREMIAÇÕES E RECONHECIMENTOS</h3>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="diferencial-card">
+      <i class="fas fa-briefcase" style="font-size: 48px; color: black; margin-bottom: 15px;"></i>
+      <h3>MODELO EMPREENDEDOR</h3>
+    </div>
+  </div>
+
+  <a href="#formulario-banner" style="display: inline-block; margin-top: 40px; background-color: #00c853; color: white; padding: 14px 30px; border-radius: 8px; font-weight: bold; text-decoration: none;">
+    E MUITO MAIS
+  </a>
+</section>
+
+<!-- Sessão Texto com Degradê + ANIMAÇÃO + Botão -->
+<section class="fade-section" style="padding: 60px 20px; background: linear-gradient(to right, #b10f2e, #003da5); color: white; font-size: 18px; line-height: 1.8; font-weight: 400;">
+  <div style="max-width: 1000px; margin: 0 auto;">
+
+    <p>Na grande maioria dos casos, os brasileiros que querem iniciar um negócio buscam liberdade profissional. Contudo, há um investimento financeiro significativo para constituir uma empresa própria, o risco é relativamente alto e é preciso muita paciência para esperar os resultados acontecerem.</p><br>
+
+    <p>A RE/MAX sabe disso, e por meio do seu modelo de negócio, oferece todas as ferramentas para que você se torne apto a:</p>
+
+    <ul style="margin-top: 20px; margin-bottom: 30px; padding-left: 20px;">
+      <li>Realizar algo que faça sentido na sua vida;</li>
+      <li>Gerir seu próprio tempo e ter mais autonomia sobre decisões;</li>
+      <li>Conquistar seus objetivos financeiros e realizar seus sonhos.</li>
+    </ul>
+
+    <p>Como Corretor de Imóveis da RE/MAX, você pode conquistar tudo que sonha no universo do empreendedorismo, com um custo muito baixo de investimento, tempo de retorno financeiro muito menor em comparação a ser dono de uma empresa e rendimentos bem maiores (você sabia que, no segmento de vendas, a profissão de Corretor de Imóveis é a que paga as comissões mais altas?).</p><br>
+
+    <p>Sim, na RE/MAX os Corretores são empreendedores! Eles possuem seu próprio negócio.</p>
+
+    <!-- Botão Saiba Mais -->
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="#formulario-banner" 
+         style="background-color: white; color: #003da5; padding: 14px 28px; font-weight: bold; font-size: 16px; border-radius: 8px; text-decoration: none; transition: all 0.3s ease;">
+         SAIBA MAIS
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+
+  </div>
+</section>
+<!-- Sessão Seja RE/MAX (imagem à esquerda, texto à direita, com animação) -->
+<section class="fade-section" style="background-color: white; padding: 60px 30px;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px;">
+
+    <!-- IMAGEM À ESQUERDA -->
+    <div style="flex: 1 1 500px; min-width: 300px; text-align: center;">
+      <img src="./campanha.img/imgcampanha01.png" alt="Logo ou imagem oportunidade" style="max-width: 100%; height: auto;" />
+    </div>
+
+    <!-- TEXTO À DIREITA -->
+    <div style="flex: 1 1 500px; min-width: 300px;">
+      <h2 style="color: #c62828; font-size: 28px; font-weight: bold; margin-bottom: 20px;">
+        Seja RE/MAX você também!
+      </h2>
+      <p style="color: #003580; font-size: 16px; line-height: 1.6; margin-bottom: 30px;">
+        Líder do franchising imobiliário mundial, a RE/MAX foi fundada em Denver, no Estado do Colorado (USA), desde então o crescimento tem sido exponencial. Hoje, a RE/MAX é a maior rede de franquias imobiliárias em números de transações no mundo, 603 franquias, mais de 9000 agências e mais de 144000 corretores a sua disposição.
+        O modelo de negócios foi erguido sob a premissa “Todos Ganham”, baseando-se em três fundamentos: <strong>Máximo serviço para o cliente, Máxima comissão para o corretor e Máxima rentabilidade para o franqueado.</strong>
+      </p>
+      <a href="#formulario-banner" style="background-color: white; color: #003580; padding: 12px 24px; border: 2px solid #003580; border-radius: 6px; text-decoration: none; font-weight: bold; transition: 0.3s;">
++QUERO FAZER PARTE!      </a>
+    </div>
+
+  </div>
+</section>
+<!-- SEÇÃO RODAPÉ VERMELHO -->
+<section style="background-color: #b10f2e; color: white; text-align: center; padding: 60px 20px;" data-aos="fade-up">
+  <h2 style="font-size: 32px; font-weight: bold; margin-bottom: 20px;">RE/MAX SEU IMÓVEL</h2>
+
+  <!-- Ícones sociais -->
+  <div style="font-size: 24px; margin-bottom: 20px;">
+    <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+    <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-youtube"></i></a>
+    <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" style="color: white; margin: 0 10px;"><i class="fas fa-desktop"></i></a>
+  </div>
+
+  <!-- Endereço -->
+  <p style="font-size: 18px; margin-bottom: 5px;">Avenida Washington Soares, 8660 B, Messejana</p>
+  <p style="font-size: 20px; font-weight: bold;">Fortaleza - CE</p>
+</section>
+
+<!-- Seção com banner de fundo e logo por cima -->
+<section style="
+  background: url('./rodape.jpg/imgrodape.jpg') no-repeat center center;
+  background-size: cover;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+" data-aos="fade-up">
+
+  <!-- Conteúdo: texto + logo -->
+  <div>
+    <p style="color: white; font-size: 18px; margin-bottom: 10px;">Tecnologia:</p>
+    <img src="./logo.png/logomaxhunter.png" alt="Logo MaxHunter" style="max-width: 200px;">
+  </div>
+
+</section>
+
+
+
+
+<div style="text-align: center;">
+  <a href="politica-de-privacidade.pdf" target="_blank" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background-color: #ffffff; border-radius: 6px; font-weight: bold; text-decoration: none;">
+    <p style="color: black; font-size: 14px; margin: 0;">Copyright 2025 - Todos os direitos Reservados</p>
+    <span style="color: #003da5;">Política de Privacidade</span>
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+<style>
+.premio-card {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 250px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.premio-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  background-color: #ffffffcc;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+}
+</style>
+
+
+
+<style>
+  .fade-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+</style>
+<head>
+  <meta charset="UTF-8" />
+  <title>Seu Site</title>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const faders = document.querySelectorAll('.fade-section');
+
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  });
+</script>
+
+
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script>
+    document.getElementById("form-cadastro").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const recaptchaResponse = grecaptcha.getResponse();
+      if (!recaptchaResponse) {
+        alert("Por favor, confirme que você não é um robô.");
+        return;
+      }
+      alert("Formulário enviado com sucesso!");
+      this.reset();
+      grecaptcha.reset();
+    });
+  </script>
+
+</body>
+</html>
